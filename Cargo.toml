@@ -1,0 +1,27 @@
+[package]
+name = "polymarket-pyo3"
+version = "0.1.0"
+edition = "2021"
+ 
+[lib]
+name = "polymarket_pyo3"
+crate-type = ["cdylib"]  # Required for PyO3 extension modules
+ 
+[dependencies]
+polymarket_client_sdk_v2 = { version = "0.1", features = ["clob"] }
+pyo3 = { version = "0.21", features = ["extension-module", "anyhow"] }
+tokio = { version = "1", features = ["full"] }
+anyhow = "1"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+rust_decimal = { version = "1", features = ["serde-with-str"] }
+tracing = "0.1"
+tracing-subscriber = "0.3"
+ 
+[dev-dependencies]
+tokio-test = "0.4"
+ 
+[profile.release]
+lto = true
+opt-level = 3
+codegen-units = 1
